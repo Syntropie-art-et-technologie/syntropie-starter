@@ -28,3 +28,14 @@ $ curl http://127.0.0.1:8123/
 
 Le chargement d'exemple et chaque création sont consignés dans la
 table journal, lisible via `GET /api/journal`.
+
+## Publication GitHub — écart consigné
+
+Le dépôt public contient 18 fichiers : tout le kit, **sauf**
+`.github/workflows/ci.yml`. La création d'un arbre contenant un
+fichier de workflow est refusée (404) par l'API Git Data avec le
+jeton classique actuel du compte, qui ne porte pas le scope
+`workflow`. Le fichier CI est présent et versionné dans le dépôt
+local ; il rejoindra le dépôt public dès que le jeton portera ce
+scope (régénération du jeton par Jackson), ou par un push git direct
+le jour où la sortie SSH de la machine fonctionnera.

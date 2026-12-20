@@ -75,6 +75,11 @@ python3 -m pytest                     # 5 tests
 
 ### Écarts assumés
 
+- Sur le dépôt public, le fichier `.github/workflows/ci.yml` est
+  absent : l'API Git Data refuse les fichiers de workflow avec le
+  jeton actuel du compte (scope `workflow` manquant). Il est présent
+  dans le dépôt local et dans le kit livré aux clients ; voir
+  RESULTATS.md.
 - Pas d'authentification dans le socle : les prototypes internes
   n'en demandent pas ; une mission exposée publiquement ajoute la
   couche d'accès adaptée à son périmètre, et le gabarit SECURITY le
