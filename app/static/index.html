@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>syntropie-starter — La Traverse des Brumes (exemple)</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 46rem; padding: 0 1rem; background: #0b0e14; color: #e8ecf4; }
+  h1 { font-size: 1.4rem; } .carte { border: 1px solid #2b3a55; border-radius: 8px; padding: 1rem; margin: 0.6rem 0; background: #11151f; }
+  .meta { color: #9db4d8; font-size: 0.9rem; } a { color: #7fb0ff; }
+</style>
+</head>
+<body>
+<h1>La Traverse des Brumes — registre d'événements</h1>
+<p class="meta">Mini-exemple du <strong>syntropie-starter</strong> : le front statique
+est servi par FastAPI et lit l'API du socle. Données fictives.</p>
+<div id="liste">Chargement…</div>
+<script>
+fetch('/api/evenements').then(r => r.json()).then(evenements => {
+  document.getElementById('liste').innerHTML = evenements.map(ev =>
+    `<div class="carte"><strong>${ev.titre}</strong><br>
+     <span class="meta">${ev.debut} · ${ev.lieu} · ${ev.inscrits}/${ev.capacite} inscrits</span></div>`
+  ).join('') || '<p>Aucun événement.</p>';
+}).catch(() => { document.getElementById('liste').textContent = 'API injoignable.'; });
+</script>
+</body>
+</html>
